@@ -14,10 +14,12 @@ def _host(url):
     if re.search("[ßẞς\u1806\u200c\u200d]", url):  # Python and browsers disagree on the address these make
         return ""
     try:
-        host = (urllib.parse.urlparse(url.strip().replace("\\", "/")).hostname or "").encode("idna").decode()
+        parts = urllib.parse.urlparse(url.strip().replace("\\", "/"))
+        host = (parts.hostname or "").encode("idna").decode()
     except ValueError:
         return ""
-    return host.removeprefix("www.").rstrip(".") if re.fullmatch(r"[a-z0-9._:-]+", host) else ""
+    bad = "[" in parts.netloc and ":" not in host  # only a number can stand in brackets, which older Pythons don't check
+    return host.removeprefix("www.").rstrip(".") if re.fullmatch(r"[a-z0-9._:-]+", host) and not bad else ""
 
 
 def _within(host, sites):

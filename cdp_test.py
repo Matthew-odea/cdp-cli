@@ -681,7 +681,7 @@ cdp_login.WAIT = 2
 end, note, heard, j = job([{"person": "tick it"}], page="/robot"); print("nobody", note, "nobody passed" in end["blocked"])
 cdp_login.urllib.parse.urlparse, cdp_login.POST, mail = real, 3, []
 cdp_inbox.arrived = lambda sites, since, only: (m for m in mail if time.time() > late)
-cdp_inbox.wake, cdp_inbox.why_none = lambda: None, lambda: ""
+cdp_inbox.wake, cdp_inbox.why_none, cdp_inbox.readable = lambda: None, lambda: "", lambda: True
 late, mail[:] = time.time() + 2, [("a", "", None), ("b", "482913", None)]
 end, note, heard, j = job([{"sent": "#1"}], done, page="/split"); print("emailed", note, "482913" in str(heard) + str(j.log), end)
 mail[:] = [("c", "", base + "/two")]
