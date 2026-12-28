@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cdp-cli"
+version = "0.1.0"
+description = "Drive the Chrome you are signed in to from the command line, in background tabs, without taking focus"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE"]
+dependencies = ["websocket-client"]
+
+[project.urls]
+Homepage = "https://github.com/Matthew-odea/cdp-cli"
+
+[project.scripts]
+cdp = "cdp:main"
+
+[tool.setuptools]
+py-modules = ["cdp", "cdp_host", "cdp_login", "cdp_secrets", "cdp_inbox"]
